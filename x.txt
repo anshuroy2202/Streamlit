@@ -1,0 +1,97 @@
+# python3 -m venv venv
+# source venv/bin/activate
+
+
+streamlit/
+│
+├── tutorial_1.py     ← YOUR code
+├── app.py            ← YOUR Streamlit app
+├── data.csv          ← YOUR data
+├── requirements.txt  ← list of dependencies
+├── README.md
+└── venv/             ← virtual environment (separate)
+
+Key rule
+
+Your .py, .csv, .txt, .md files do NOT go inside venv
+
+If they are inside venv, you’ve messed up your project structure.
+
+What should NEVER be inside venv
+
+If you see these inside venv/, you did something wrong:
+
+app.py
+
+main.py
+
+tutorial_1.py
+
+datasets
+
+notebooks
+
+project folders
+
+
+Perfect — now we can see clearly: **spaCy is installed inside your venv**, but **Streamlit itself is missing**. That’s why `import spacy` fails when running `streamlit run …`.
+
+---
+
+### Fix in one shot
+
+1. **Install Streamlit inside the same venv**:
+
+```powershell
+pip install streamlit
+```
+
+2. **Verify Streamlit is installed in the venv**:
+
+```powershell
+pip list
+```
+
+You should see `streamlit` in the list alongside `spacy`.
+
+3. **Run your app using the venv’s Python**:
+
+```powershell
+python -m streamlit run tutorial_3.py
+```
+
+> Important: Always use `python -m streamlit` inside the venv. This forces Python to use the **correct interpreter**.
+
+---
+
+Once you do this:
+
+* `import spacy` will work ✅
+* No more `ModuleNotFoundError`
+* Your Streamlit app will use the **packages installed inside the venv**
+
+---
+
+If you want, I can give you a **full Windows sequence of commands** to set up a venv from scratch, install everything, and run the Streamlit + spaCy app without errors — step by step.
+
+Do you want me to do that?
+
+No, listen carefully — this is a common confusion.
+
+When you activate your virtual environment, any pip install ... or python -m ... command runs inside that environment only. That’s the whole point of a venv.
+
+The difference is:
+
+pip install package_name → Installs a Python package (like spacy) in the current environment. ✅ Works in venv if it’s activated.
+
+python -m spacy download en_core_web_sm → Runs the spacy module’s download command using the Python interpreter of the currently active environment. It installs the model inside that venv, not globally.
+
+So if your venv is active, both commands install inside that virtual environment.
+
+The reason spaCy uses python -m spacy download ... instead of pip is that the language model isn’t just a regular Python package — it’s a data bundle that spaCy knows how to place where it can find it.
+
+⚠️ Key point: Never deactivate your venv while doing this. If you try downloading without activating it, the model will go to your global Python instead of the venv.
+
+If you want, I can tell you a shortcut command that ensures the model is installed inside your venv and your Streamlit app will find it 100%. Do you want me to do that?
+
+
